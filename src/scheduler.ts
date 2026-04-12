@@ -27,11 +27,9 @@ function paymentNotifyDateForMonth(year: number, month: number): DateTime {
   );
   const weekday = seventh.weekday; // 1=Mon … 7=Sun (Luxon ISO)
   if (weekday === 6) {
-    // Saturday → Friday before
     return seventh.minus({ days: 1 });
   }
   if (weekday === 7) {
-    // Sunday → Friday before
     return seventh.minus({ days: 2 });
   }
   return seventh;

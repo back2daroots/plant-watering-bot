@@ -1,5 +1,6 @@
 FROM node:20-alpine AS builder
 
+# Native modules (e.g. better-sqlite3) need build tools on Alpine
 RUN apk add --no-cache python3 make g++
 
 WORKDIR /app

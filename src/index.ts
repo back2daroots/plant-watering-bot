@@ -24,6 +24,7 @@ initDb();
 
 const bot = new Bot(BOT_TOKEN);
 
+// Rate limit: key = `${chatId}:${userId}`, last action timestamp
 const rateLimitMap = new Map<string, number>();
 const RATE_LIMIT_MS = 3000;
 
