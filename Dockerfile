@@ -1,7 +1,9 @@
-FROM node:20-alpine AS builder
+# Debian slim: fewer apk/mirror issues on VPS than Alpine; better-sqlite3 often uses prebuilds on glibc.
+FROM node:20-bookworm-slim AS builder
 
-# Native modules (e.g. better-sqlite3) need build tools on Alpine
-RUN apk add --no-cache python3 make g++
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends python3 make g++ \
+  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
@@ -12,13 +14,14 @@ COPY tsconfig.json ./
 COPY src ./src
 RUN npm run build
 
-FROM node:20-alpine
+RUN npm prune --omit=dev
+
+FROM node:20-bookworm-slim
 
 WORKDIR /app
 
 COPY package.json ./
-RUN npm install --omit=dev
-
+COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/dist ./dist
 
 RUN mkdir -p /data
