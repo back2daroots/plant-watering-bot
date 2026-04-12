@@ -1,0 +1,7 @@
+services:
+  plant_watering_bot:
+    build: .
+    env_file: .env
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
